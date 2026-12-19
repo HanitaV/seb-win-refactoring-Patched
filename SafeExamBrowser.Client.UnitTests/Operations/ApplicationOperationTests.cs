@@ -1,5 +1,5 @@
 ﻿/*
- * Copyright (c) 2026 ETH Zürich, IT Services
+ * Copyright (c) 2025 ETH Zürich, IT Services
  * 
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -26,7 +26,7 @@ using IWindow = SafeExamBrowser.UserInterface.Contracts.Windows.IWindow;
 namespace SafeExamBrowser.Client.UnitTests.Operations
 {
 	[TestClass]
-	public class ApplicationsOperationTests
+	public class ApplicationOperationTests
 	{
 		private ClientContext context;
 		private Mock<IApplicationFactory> factory;
@@ -37,7 +37,7 @@ namespace SafeExamBrowser.Client.UnitTests.Operations
 		private Mock<ILogger> logger;
 		private Mock<IText> text;
 
-		private ApplicationsOperation sut;
+		private ApplicationOperation sut;
 
 		[TestInitialize]
 		public void Initialize()
@@ -54,7 +54,7 @@ namespace SafeExamBrowser.Client.UnitTests.Operations
 			context.Settings = new AppSettings();
 			text.Setup(t => t.Get(It.IsAny<TextKey>())).Returns(string.Empty);
 
-			sut = new ApplicationsOperation(context, factory.Object, fileSystemDialog.Object, logger.Object, messageBox.Object, monitor.Object, splashScreen.Object, text.Object);
+			sut = new ApplicationOperation(context, factory.Object, fileSystemDialog.Object, logger.Object, messageBox.Object, monitor.Object, splashScreen.Object, text.Object);
 		}
 
 		[TestMethod]

@@ -114,39 +114,6 @@
     <Entry key="CredentialsDialog_WirelessNetworkTitle">
         Network Authentication Required
     </Entry>
-    <Entry key="ErrorDialog_CrashMessage">
-        SEB appears to have crashed in a previous session. Please consult the log files for more information.
-    </Entry>
-    <Entry key="ErrorDialog_CrashTitle">
-        Error In Previous Session
-    </Entry>
-    <Entry key="ErrorDialog_IgnoreCrash">
-        Do not show this message again
-    </Entry>
-    <Entry key="ErrorDialog_Ok">
-        OK
-    </Entry>
-    <Entry key="ErrorDialog_SendMail">
-        Send Logs via E-Mail
-    </Entry>
-    <Entry key="ErrorDialog_SessionStartMessage">
-        SEB failed to start a new session! Please consult the log files for more information.
-    </Entry>
-    <Entry key="ErrorDialog_SessionStartTitle">
-        Session Start Error
-    </Entry>
-    <Entry key="ErrorDialog_ShutdownMessage">
-        An unexpected error occurred during the shutdown procedure! Please consult the log files for more information.
-    </Entry>
-    <Entry key="ErrorDialog_ShutdownTitle">
-        Shutdown Error
-    </Entry>
-    <Entry key="ErrorDialog_StartupMessage">
-        An unexpected error occurred during the startup procedure! Please consult the log files for more information.
-    </Entry>
-    <Entry key="ErrorDialog_StartupTitle">
-        Startup Error
-    </Entry>
     <Entry key="ExamSelectionDialog_Cancel">
         Cancel
     </Entry>
@@ -200,9 +167,6 @@
     </Entry>
     <Entry key="LockScreen_ApplicationIntegrityMessage">
         You are using an unofficial SEB version! Please make sure to use an official Safe Exam Browser. In order to unlock SEB, please enter the correct unlock password.
-    </Entry>
-    <Entry key="LockScreen_ApplicationSuspensionMessage">
-        Safe Exam Browser has been suspended! In order to unlock SEB, please enter the correct unlock password.
     </Entry>
     <Entry key="LockScreen_ApplicationsAllowOption">
         Temporarily allow the blacklisted applications. This applies only to the currently running instances and session!
@@ -480,6 +444,24 @@
     <Entry key="MessageBox_ServiceUnavailableWarningTitle">
         Service Unavailable
     </Entry>
+    <Entry key="MessageBox_SessionStartError">
+        SEB failed to start a new session! Please consult the log files for more information.
+    </Entry>
+    <Entry key="MessageBox_SessionStartErrorTitle">
+        Session Start Error
+    </Entry>
+    <Entry key="MessageBox_ShutdownError">
+        An unexpected error occurred during the shutdown procedure! Please consult the log files for more information.
+    </Entry>
+    <Entry key="MessageBox_ShutdownErrorTitle">
+        Shutdown Error
+    </Entry>
+    <Entry key="MessageBox_StartupError">
+        An unexpected error occurred during the startup procedure! Please consult the log files for more information.
+    </Entry>
+    <Entry key="MessageBox_StartupErrorTitle">
+        Startup Error
+    </Entry>
     <Entry key="MessageBox_UnexpectedConfigurationError">
         An unexpected error occurred while trying to load configuration resource "%%URI%%"! Please consult the log files for more information.
     </Entry>
@@ -491,18 +473,6 @@
     </Entry>
     <Entry key="MessageBox_UploadNotAllowedTitle">
         Uploading Not Allowed!
-    </Entry>
-    <Entry key="MessageBox_VerificatorActivationLimit">
-        For security reasons, please wait until %%_RESUME_TIME_%% before attempting to generate a QR code again.
-    </Entry>
-    <Entry key="MessageBox_VerificatorActivationLimitTitle">
-        Verification Limit Reached
-    </Entry>
-    <Entry key="MessageBox_VerificatorMissingInternet">
-        A connection to the internet is required in order to generate QR codes for the Verificator App.
-    </Entry>
-    <Entry key="MessageBox_VerificatorMissingInternetTitle">
-        No Internet Connection
     </Entry>
     <Entry key="MessageBox_VersionRestrictionError">
         The installed SEB version %%_VERSION_%% cannot be used as the selected configuration requires to use a specific version:%%_REQUIRED_VERSIONS_%%Please download and install the required version from the official website (safeexambrowser.org/download) or from the repository of SEB for Windows on GitHub (github.com/safeexambrowser).
@@ -557,9 +527,6 @@
     </Entry>
     <Entry key="Notification_ProctoringRaiseHand">
         Raise hand
-    </Entry>
-    <Entry key="Notification_VerificatorTooltip">
-        Show QR code for SEB Verificator App
     </Entry>
     <Entry key="OperationStatus_CloseRuntimeConnection">
         Closing runtime connection

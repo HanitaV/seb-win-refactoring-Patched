@@ -1,5 +1,5 @@
 ﻿/*
- * Copyright (c) 2026 ETH Zürich, IT Services
+ * Copyright (c) 2025 ETH Zürich, IT Services
  * 
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -31,26 +31,9 @@ namespace SafeExamBrowser.SystemComponents
 			}
 		}
 
-		public bool Exists(string path)
-		{
-			return Directory.Exists(path) || File.Exists(path);
-		}
-
 		public void Save(string content, string path)
 		{
 			File.WriteAllText(path, content);
-		}
-
-		public bool TryRead(string path, out string content)
-		{
-			content = default;
-
-			if (File.Exists(path))
-			{
-				content = File.ReadAllText(path);
-			}
-
-			return content != default;
 		}
 	}
 }

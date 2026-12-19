@@ -1,5 +1,5 @@
 ﻿/*
- * Copyright (c) 2026 ETH Zürich, IT Services
+ * Copyright (c) 2025 ETH Zürich, IT Services
  * 
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -11,10 +11,9 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Timers;
 using SafeExamBrowser.Client.Contracts;
+using SafeExamBrowser.Configuration.Contracts.Integrity;
 using SafeExamBrowser.I18n.Contracts;
-using SafeExamBrowser.Integrity.Contracts;
 using SafeExamBrowser.Logging.Contracts;
-using SafeExamBrowser.Monitoring.Contracts;
 using SafeExamBrowser.UserInterface.Contracts.Windows.Data;
 
 namespace SafeExamBrowser.Client.Responsibilities
@@ -22,26 +21,16 @@ namespace SafeExamBrowser.Client.Responsibilities
 	internal class IntegrityResponsibility : ClientResponsibility
 	{
 		private readonly ICoordinator coordinator;
-		private readonly ISuspensionMonitor suspensionMonitor;
 		private readonly IText text;
 		private readonly Timer timer;
 
-		private bool suspensionPending;
-
 		private IIntegrityModule IntegrityModule => Context.IntegrityModule;
 
-		public IntegrityResponsibility(
-			ClientContext context,
-			ICoordinator coordinator,
-			int interval_ms,
-			ILogger logger,
-			ISuspensionMonitor suspensionMonitor,
-			IText text) : base(context, logger)
+		public IntegrityResponsibility(ClientContext context, ICoordinator coordinator, ILogger logger, IText text) : base(context, logger)
 		{
 			this.coordinator = coordinator;
-			this.suspensionMonitor = suspensionMonitor;
 			this.text = text;
-			this.timer = new Timer(interval_ms);
+			this.timer = new Timer();
 		}
 
 		public override void Assume(ClientTask task)
@@ -76,10 +65,10 @@ namespace SafeExamBrowser.Client.Responsibilities
 
 		private void StartIntegrityMonitoring()
 		{
-			suspensionMonitor.SuspensionDetected += SuspensionMonitor_SuspensionDetected;
-			suspensionMonitor.Start();
+			const int FIVE_SECONDS = 5000;
 
 			timer.AutoReset = false;
+			timer.Interval = FIVE_SECONDS;
 			timer.Elapsed += Timer_Elapsed;
 			timer.Start();
 
@@ -88,55 +77,16 @@ namespace SafeExamBrowser.Client.Responsibilities
 
 		private void StopIntegrityMonitoring()
 		{
-			suspensionMonitor.Stop();
-			suspensionMonitor.SuspensionDetected -= SuspensionMonitor_SuspensionDetected;
-
 			timer.Stop();
 			timer.Elapsed -= Timer_Elapsed;
 
 			Logger.Info("Stopped monitoring integrity.");
 		}
 
-		private void SuspensionMonitor_SuspensionDetected()
+		private void Timer_Elapsed(object sender, ElapsedEventArgs e)
 		{
-			if (coordinator.RequestSessionLock())
-			{
-				Logger.Warn("Application has been suspended!");
-
-				ShowLockScreen(text.Get(TextKey.LockScreen_ApplicationSuspensionMessage), text.Get(TextKey.LockScreen_Title), Enumerable.Empty<LockScreenOption>());
-
-				Logger.Info("Attempting to shutdown due to application suspension...");
-				TryRequestShutdown();
-
-				coordinator.ReleaseSessionLock();
-			}
-			else if (!suspensionPending)
-			{
-				suspensionPending = true;
-				Logger.Warn($"Application has been suspended but lock screen is already active!");
-
-				Task.Delay(TimeSpan.FromMinutes(1)).ContinueWith(_ =>
-				{
-					suspensionPending = false;
-					SuspensionMonitor_SuspensionDetected();
-				});
-			}
-		}
-
-		private void Timer_Elapsed(object sender, ElapsedEventArgs args)
-		{
-			try
-			{
-				VerifyRuntimeIntegrity();
-			}
-			catch (Exception e)
-			{
-				Logger.Error("Failed to monitor integrity!", e);
-			}
-			finally
-			{
-				timer.Start();
-			}
+			VerifyRuntimeIntegrity();
+			timer.Start();
 		}
 
 		private void UpdateSessionIntegrity()
@@ -145,7 +95,7 @@ namespace SafeExamBrowser.Client.Responsibilities
 
 			if (hasQuitPassword)
 			{
-				IntegrityModule?.ClearSession(Settings.Browser.ConfigurationKey);
+				IntegrityModule?.ClearSession(Settings.Browser.ConfigurationKey, Settings.Browser.StartUrl);
 			}
 		}
 
@@ -185,7 +135,7 @@ namespace SafeExamBrowser.Client.Responsibilities
 			{
 				Logger.Info($"Attempting to verify session integrity...");
 
-				if (IntegrityModule.TryVerifySessionIntegrity(Settings.Browser.ConfigurationKey, out var isValid))
+				if (IntegrityModule.TryVerifySessionIntegrity(Settings.Browser.ConfigurationKey, Settings.Browser.StartUrl, out var isValid))
 				{
 					HandleSessionIntegrityStatus(isValid);
 				}
@@ -224,8 +174,6 @@ namespace SafeExamBrowser.Client.Responsibilities
 			}
 			else if (violations.HasFlag(RuntimeIntegrityViolation.Behavior) && coordinator.RequestSessionLock())
 			{
-				Logger.Warn($"Runtime integrity is compromised ({violations:G})!");
-
 				Task.Run(() =>
 				{
 					ShowLockScreen(text.Get(TextKey.LockScreen_RuntimeIntegrityMessage), text.Get(TextKey.LockScreen_Title), Enumerable.Empty<LockScreenOption>());
@@ -251,7 +199,7 @@ namespace SafeExamBrowser.Client.Responsibilities
 			if (isValid)
 			{
 				Logger.Info("Session integrity successfully verified.");
-				IntegrityModule.CacheSession(Settings.Browser.ConfigurationKey);
+				IntegrityModule.CacheSession(Settings.Browser.ConfigurationKey, Settings.Browser.StartUrl);
 			}
 			else if (coordinator.RequestSessionLock())
 			{

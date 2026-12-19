@@ -52,7 +52,6 @@ namespace SebWindowsConfig
 			this.checkBoxEnableF7 = new System.Windows.Forms.CheckBox();
 			this.checkBoxEnableF8 = new System.Windows.Forms.CheckBox();
 			this.groupBoxSpecialKeys = new System.Windows.Forms.GroupBox();
-			this.checkBoxEnableInjected = new System.Windows.Forms.CheckBox();
 			this.checkBoxEnableMiddleMouse = new System.Windows.Forms.CheckBox();
 			this.checkBoxEnableAltMouseWheel = new System.Windows.Forms.CheckBox();
 			this.checkBoxEnablePrintScreen = new System.Windows.Forms.CheckBox();
@@ -389,7 +388,6 @@ namespace SebWindowsConfig
 			this.checkBoxHideBrowserWindowToolbar = new System.Windows.Forms.CheckBox();
 			this.checkBoxShowMenuBar = new System.Windows.Forms.CheckBox();
 			this.groupBox5 = new System.Windows.Forms.GroupBox();
-			this.checkBoxShowVerificatorButton = new System.Windows.Forms.CheckBox();
 			this.checkBoxShowSideMenu = new System.Windows.Forms.CheckBox();
 			this.checkBoxShowTaskBar = new System.Windows.Forms.CheckBox();
 			this.checkboxAllowWlan = new System.Windows.Forms.CheckBox();
@@ -487,6 +485,7 @@ namespace SebWindowsConfig
 			this.editDuplicateToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			this.configureClientToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			this.applyAndStartSEBToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+			this.checkBoxEnableInjected = new System.Windows.Forms.CheckBox();
 			this.tabPageHookedKeys.SuspendLayout();
 			this.groupBoxFunctionKeys.SuspendLayout();
 			this.groupBoxSpecialKeys.SuspendLayout();
@@ -811,20 +810,6 @@ namespace SebWindowsConfig
 			this.groupBoxSpecialKeys.TabStop = false;
 			this.groupBoxSpecialKeys.Text = "Special Keys";
 			this.toolTip1.SetToolTip(this.groupBoxSpecialKeys, "Settings to enable or block (hook) keys, key combinations and mouse buttons.");
-			// 
-			// checkBoxEnableInjected
-			// 
-			this.checkBoxEnableInjected.AutoSize = true;
-			this.checkBoxEnableInjected.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-			this.checkBoxEnableInjected.Location = new System.Drawing.Point(8, 237);
-			this.checkBoxEnableInjected.Name = "checkBoxEnableInjected";
-			this.checkBoxEnableInjected.Size = new System.Drawing.Size(126, 17);
-			this.checkBoxEnableInjected.TabIndex = 10;
-			this.checkBoxEnableInjected.Text = "Enable Injected Keys";
-			this.toolTip1.SetToolTip(this.checkBoxEnableInjected, "Allows the injection of keyboard input which can be required for accessibility or" +
-        " remote control software.");
-			this.checkBoxEnableInjected.UseVisualStyleBackColor = true;
-			this.checkBoxEnableInjected.CheckedChanged += new System.EventHandler(this.checkBoxEnableInjected_CheckedChanged);
 			// 
 			// checkBoxEnableMiddleMouse
 			// 
@@ -5094,7 +5079,6 @@ namespace SebWindowsConfig
 			// 
 			// groupBox5
 			// 
-			this.groupBox5.Controls.Add(this.checkBoxShowVerificatorButton);
 			this.groupBox5.Controls.Add(this.checkBoxShowSideMenu);
 			this.groupBox5.Controls.Add(this.checkBoxShowTaskBar);
 			this.groupBox5.Controls.Add(this.checkboxAllowWlan);
@@ -5110,22 +5094,10 @@ namespace SebWindowsConfig
 			this.groupBox5.TabStop = false;
 			this.groupBox5.Text = "Taskbar / Dock / Side Menu";
 			// 
-			// checkBoxShowVerificatorButton
-			// 
-			this.checkBoxShowVerificatorButton.AutoSize = true;
-			this.checkBoxShowVerificatorButton.Location = new System.Drawing.Point(29, 40);
-			this.checkBoxShowVerificatorButton.Name = "checkBoxShowVerificatorButton";
-			this.checkBoxShowVerificatorButton.Size = new System.Drawing.Size(133, 17);
-			this.checkBoxShowVerificatorButton.TabIndex = 83;
-			this.checkBoxShowVerificatorButton.Text = "Show QR verify button";
-			this.toolTip1.SetToolTip(this.checkBoxShowVerificatorButton, "Shows button to display QR code for SEB Verificator");
-			this.checkBoxShowVerificatorButton.UseVisualStyleBackColor = true;
-			this.checkBoxShowVerificatorButton.CheckedChanged += new System.EventHandler(this.checkBoxShowVerificatorButton_CheckedChanged);
-			// 
 			// checkBoxShowSideMenu
 			// 
 			this.checkBoxShowSideMenu.AutoSize = true;
-			this.checkBoxShowSideMenu.Location = new System.Drawing.Point(10, 60);
+			this.checkBoxShowSideMenu.Location = new System.Drawing.Point(10, 40);
 			this.checkBoxShowSideMenu.Margin = new System.Windows.Forms.Padding(2);
 			this.checkBoxShowSideMenu.Name = "checkBoxShowSideMenu";
 			this.checkBoxShowSideMenu.Size = new System.Drawing.Size(104, 17);
@@ -6323,6 +6295,20 @@ namespace SebWindowsConfig
 			this.applyAndStartSEBToolStripMenuItem.Visible = false;
 			this.applyAndStartSEBToolStripMenuItem.Click += new System.EventHandler(this.applyAndStartSEBToolStripMenuItem_Click);
 			// 
+			// checkBoxEnableInjected
+			// 
+			this.checkBoxEnableInjected.AutoSize = true;
+			this.checkBoxEnableInjected.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+			this.checkBoxEnableInjected.Location = new System.Drawing.Point(8, 237);
+			this.checkBoxEnableInjected.Name = "checkBoxEnableInjected";
+			this.checkBoxEnableInjected.Size = new System.Drawing.Size(124, 17);
+			this.checkBoxEnableInjected.TabIndex = 10;
+			this.checkBoxEnableInjected.Text = "Enable Injected Keys";
+			this.toolTip1.SetToolTip(this.checkBoxEnableInjected, "Allows the injection of keyboard input which can be required for accessibility or rem" +
+        "ote control software.");
+			this.checkBoxEnableInjected.UseVisualStyleBackColor = true;
+			this.checkBoxEnableInjected.CheckedChanged += new System.EventHandler(this.checkBoxEnableInjected_CheckedChanged);
+			// 
 			// SebWindowsConfigForm
 			// 
 			this.AllowDrop = true;
@@ -6917,7 +6903,6 @@ namespace SebWindowsConfig
 		private System.Windows.Forms.Label label34;
 		private System.Windows.Forms.CheckBox checkBoxAllowStickyKeys;
 		private System.Windows.Forms.CheckBox checkBoxEnableInjected;
-		private System.Windows.Forms.CheckBox checkBoxShowVerificatorButton;
 	}
 }
 

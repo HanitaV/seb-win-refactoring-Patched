@@ -8,9 +8,8 @@
 
 using System;
 using System.Timers;
-using SafeExamBrowser.Integrity.Contracts;
+using SafeExamBrowser.Configuration.Contracts.Integrity;
 using SafeExamBrowser.Logging.Contracts;
-using SafeExamBrowser.Monitoring.Contracts;
 
 namespace SafeExamBrowser.Runtime.Responsibilities
 {
@@ -18,21 +17,17 @@ namespace SafeExamBrowser.Runtime.Responsibilities
 	{
 		private readonly IIntegrityModule integrityModule;
 		private readonly Action shutdown;
-		private readonly ISuspensionMonitor suspensionMonitor;
 		private readonly Timer timer;
 
 		public IntegrityResponsibility(
 			IIntegrityModule integrityModule,
-			int interval_ms,
 			ILogger logger,
 			RuntimeContext runtimeContext,
-			Action shutdown,
-			ISuspensionMonitor suspensionMonitor) : base(logger, runtimeContext)
+			Action shutdown) : base(logger, runtimeContext)
 		{
 			this.integrityModule = integrityModule;
 			this.shutdown = shutdown;
-			this.suspensionMonitor = suspensionMonitor;
-			this.timer = new Timer(interval_ms);
+			this.timer = new Timer();
 		}
 
 		public override void Assume(RuntimeTask task)
@@ -50,10 +45,10 @@ namespace SafeExamBrowser.Runtime.Responsibilities
 
 		private void StartIntegrityMonitoring()
 		{
-			suspensionMonitor.SuspensionDetected += SuspensionMonitor_SuspensionDetected;
-			suspensionMonitor.Start();
+			const int FIVE_SECONDS = 5000;
 
 			timer.AutoReset = false;
+			timer.Interval = FIVE_SECONDS;
 			timer.Elapsed += Timer_Elapsed;
 			timer.Start();
 
@@ -62,35 +57,16 @@ namespace SafeExamBrowser.Runtime.Responsibilities
 
 		private void StopIntegrityMonitoring()
 		{
-			suspensionMonitor.Stop();
-			suspensionMonitor.SuspensionDetected -= SuspensionMonitor_SuspensionDetected;
-
 			timer.Stop();
 			timer.Elapsed -= Timer_Elapsed;
 
 			Logger.Info("Stopped monitoring integrity.");
 		}
 
-		private void SuspensionMonitor_SuspensionDetected()
+		private void Timer_Elapsed(object sender, ElapsedEventArgs e)
 		{
-			Logger.Info("Initiating shutdown due to application suspension...");
-			shutdown.Invoke();
-		}
-
-		private void Timer_Elapsed(object sender, ElapsedEventArgs args)
-		{
-			try
-			{
-				VerifyRuntimeIntegrity();
-			}
-			catch (Exception e)
-			{
-				Logger.Error("Failed to monitor integrity!", e);
-			}
-			finally
-			{
-				timer.Start();
-			}
+			VerifyRuntimeIntegrity();
+			timer.Start();
 		}
 
 		private void VerifyRuntimeIntegrity()

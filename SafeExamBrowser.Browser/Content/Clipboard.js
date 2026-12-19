@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 ETH Zürich, IT Services
+ * Copyright (c) 2025 ETH Zürich, IT Services
  * 
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -88,7 +88,8 @@ if (typeof cutSelection === 'undefined') {
 if (typeof pasteContent === 'undefined') {
 	function pasteContent(e) {
 		if (e.target.contentEditable && e.target.setRangeText) {
-			e.target.setRangeText(SafeExamBrowser.clipboard.text, e.target.selectionStart, e.target.selectionEnd, 'end');
+			e.target.setRangeText("", e.target.selectionStart, e.target.selectionEnd, 'select');
+			e.target.setRangeText(SafeExamBrowser.clipboard.text, e.target.selectionStart, e.target.selectionStart + SafeExamBrowser.clipboard.text.length, 'end');
 		} else {
 			var targetWindow = e.target.ownerDocument.defaultView;
 			var designMode = e.target.ownerDocument.designMode;
@@ -157,15 +158,6 @@ if (typeof pasteContent === 'undefined') {
 	}
 }
 
-if (typeof notifyInput === 'undefined') {
-	// Programmatic value changes (setRangeText/insertNode) emit no input event; notify frameworks explicitly.
-	function notifyInput(target, inputType) {
-		if (target && typeof target.dispatchEvent === 'function') {
-			target.dispatchEvent(new InputEvent("input", { bubbles: true, inputType: inputType }));
-		}
-	}
-}
-
 if (typeof onCopy === 'undefined') {
 	function onCopy(e) {
 		try {
@@ -193,8 +185,6 @@ if (typeof onCut === 'undefined') {
 			cutSelection(e);
 
 			CefSharp.PostMessage({ Type: "Clipboard", Id: SafeExamBrowser.clipboard.id, Content: SafeExamBrowser.clipboard.getContentEncoded() });
-
-			notifyInput(e.target, "deleteByCut");
 		} finally {
 			e.preventDefault();
 		}
@@ -210,8 +200,6 @@ if (typeof onPaste === 'undefined') {
 	function onPaste(e) {
 		try {
 			pasteContent(e);
-
-			notifyInput(e.target, "insertFromPaste");
 		} finally {
 			e.preventDefault();
 		}

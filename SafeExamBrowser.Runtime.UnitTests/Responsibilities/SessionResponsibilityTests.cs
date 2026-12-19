@@ -88,19 +88,18 @@ namespace SafeExamBrowser.Runtime.UnitTests.Responsibilities
 		public void MustShowMessageBoxOnFailure()
 		{
 			context.Current = default;
-			sessionSequence.Setup(b => b.TryPerform()).Returns(OperationResult.Failed);
+			sessionSequence.Setup(b => b.TryPerform()).Callback(() => context.Current = currentSession).Returns(OperationResult.Failed);
 
 			sut.Assume(RuntimeTask.StartSession);
 
-			responsibilities.Verify(r => r.Delegate(It.Is<RuntimeTask>(t => t == RuntimeTask.ShowSessionStartError)), Times.Once);
-			responsibilities.Reset();
+			messageBox.Verify(m => m.Show(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<MessageBoxAction>(), It.IsAny<MessageBoxIcon>(), It.IsAny<IWindow>()), Times.AtLeastOnce);
+			messageBox.Reset();
 			sessionSequence.Reset();
-			context.Current = currentSession;
 			sessionSequence.Setup(b => b.TryRepeat()).Returns(OperationResult.Failed);
 
 			sut.Assume(RuntimeTask.StartSession);
 
-			responsibilities.Verify(r => r.Delegate(It.Is<RuntimeTask>(t => t == RuntimeTask.ShowSessionStartError)), Times.Once);
+			messageBox.Verify(m => m.Show(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<MessageBoxAction>(), It.IsAny<MessageBoxIcon>(), It.IsAny<IWindow>()), Times.AtLeastOnce);
 		}
 
 		[TestMethod]
@@ -108,7 +107,6 @@ namespace SafeExamBrowser.Runtime.UnitTests.Responsibilities
 		{
 			context.Current = default;
 			sessionSequence.Setup(b => b.TryPerform()).Callback(() => context.Current = currentSession).Returns(OperationResult.Failed);
-			sessionSequence.Setup(b => b.TryRevert()).Returns(OperationResult.Success);
 
 			sut.Assume(RuntimeTask.StartSession);
 

@@ -1,5 +1,5 @@
 ﻿/*
- * Copyright (c) 2026 ETH Zürich, IT Services
+ * Copyright (c) 2025 ETH Zürich, IT Services
  * 
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -32,16 +32,6 @@ namespace SafeExamBrowser.Runtime.Responsibilities
 		/// Registers the respective event handlers during session initialization.
 		/// </summary>
 		RegisterSessionEvents,
-
-		/// <summary>
-		/// Shows an error message in case the application crashed previously.
-		/// </summary>
-		ShowCrashMessage,
-
-		/// <summary>
-		/// Shows an error message in case the session initialization fails.
-		/// </summary>
-		ShowSessionStartError,
 
 		/// <summary>
 		/// Shows an error message in case the application shutdown fails.

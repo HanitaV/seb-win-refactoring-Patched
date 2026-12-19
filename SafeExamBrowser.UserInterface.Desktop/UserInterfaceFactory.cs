@@ -1,12 +1,11 @@
 ﻿/*
- * Copyright (c) 2026 ETH Zürich, IT Services
+ * Copyright (c) 2025 ETH Zürich, IT Services
  * 
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-using System;
 using System.Collections.Generic;
 using System.Windows.Media;
 using FontAwesome.WPF;
@@ -79,11 +78,6 @@ namespace SafeExamBrowser.UserInterface.Desktop
 		public ICredentialsDialog CreateCredentialsDialog(CredentialsDialogPurpose purpose, string message, string title)
 		{
 			return windowFactory.CreateCredentialsDialog(purpose, message, title);
-		}
-
-		public IErrorDialog CreateErrorDialog(TextKey message, TextKey title, Action sendMailCallback, bool showIgnoreCheckbox = false, params string[] logFiles)
-		{
-			return windowFactory.CreateErrorDialog(message, title, sendMailCallback, showIgnoreCheckbox, logFiles);
 		}
 
 		public IExamSelectionDialog CreateExamSelectionDialog(IEnumerable<Exam> exams)
@@ -169,11 +163,6 @@ namespace SafeExamBrowser.UserInterface.Desktop
 		public ITaskview CreateTaskview()
 		{
 			return windowFactory.CreateTaskview();
-		}
-
-		public IVerificatorOverlay CreateVerificatorOverlay()
-		{
-			return windowFactory.CreateVerificatorOverlay();
 		}
 
 		private void InitializeFontAwesome()

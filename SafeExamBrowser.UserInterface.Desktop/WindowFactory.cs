@@ -1,12 +1,11 @@
 ﻿/*
- * Copyright (c) 2026 ETH Zürich, IT Services
+ * Copyright (c) 2025 ETH Zürich, IT Services
  * 
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Windows;
@@ -55,11 +54,6 @@ namespace SafeExamBrowser.UserInterface.Desktop
 		internal ICredentialsDialog CreateCredentialsDialog(CredentialsDialogPurpose purpose, string message, string title)
 		{
 			return Application.Current.Dispatcher.Invoke(() => Guard(new CredentialsDialog(purpose, message, title, text)));
-		}
-
-		internal IErrorDialog CreateErrorDialog(TextKey message, TextKey title, Action sendMailCallback, bool showIgnoreCheckbox = false, params string[] logFiles)
-		{
-			return Application.Current.Dispatcher.Invoke(() => Guard(new ErrorDialog(message, title, sendMailCallback, showIgnoreCheckbox, text, logFiles)));
 		}
 
 		internal IExamSelectionDialog CreateExamSelectionDialog(IEnumerable<Exam> exams)
@@ -158,11 +152,6 @@ namespace SafeExamBrowser.UserInterface.Desktop
 		internal ITaskview CreateTaskview()
 		{
 			return Guard(new Taskview());
-		}
-
-		internal IVerificatorOverlay CreateVerificatorOverlay()
-		{
-			return Application.Current.Dispatcher.Invoke(() => Guard(new VerificatorOverlay()));
 		}
 	}
 }

@@ -114,24 +114,6 @@
     <Entry key="CredentialsDialog_WirelessNetworkTitle">
         Authentification réseau requise
     </Entry>
-    <Entry key="ErrorDialog_SessionStartMessage">
-        Le SEB n'a pas réussi à démarrer une nouvelle session! Veuillez consulter les fichiers journaux pour plus d'informations.
-    </Entry>
-    <Entry key="ErrorDialog_SessionStartTitle">
-        Erreur de démarrage de session
-    </Entry>
-    <Entry key="ErrorDialog_ShutdownMessage">
-        Une erreur inattendue s'est produite lors de la procédure d'arrêt! Veuillez consulter les fichiers journaux pour plus d'informations.
-    </Entry>
-    <Entry key="ErrorDialog_ShutdownTitle">
-        Erreur de fermeture
-    </Entry>
-    <Entry key="ErrorDialog_StartupMessage">
-        Une erreur inattendue s'est produite lors de la procédure de démarrage! Veuillez consulter les fichiers journaux pour plus d'informations.
-    </Entry>
-    <Entry key="ErrorDialog_StartupTitle">
-        Erreur de démarrage
-    </Entry>
     <Entry key="ExamSelectionDialog_Cancel">
         Annuler
     </Entry>
@@ -185,9 +167,6 @@
     </Entry>
     <Entry key="LockScreen_ApplicationIntegrityMessage">
         Vous utilisez une version non officielle de SEB! Assurez-vous d'utiliser un Safe Exam Browser officiel. Afin de déverrouiller SEB, veuillez entrer le mot de passe de déverrouillage correct.
-    </Entry>
-    <Entry key="LockScreen_ApplicationSuspensionMessage">
-        Safe Exam Browser a été suspendu! Afin de déverrouiller SEB, veuillez entrer le mot de passe de déverrouillage correct.
     </Entry>
     <Entry key="LockScreen_ApplicationsAllowOption">
         Autoriser temporairement les applications figurant sur la liste noire. Cela ne s'applique qu'aux instances et à la session en cours!
@@ -464,6 +443,24 @@
     </Entry>
     <Entry key="MessageBox_ServiceUnavailableWarningTitle">
         Service indisponible
+    </Entry>
+    <Entry key="MessageBox_SessionStartError">
+        Le SEB n'a pas réussi à démarrer une nouvelle session! Veuillez consulter les fichiers journaux pour plus d'informations.
+    </Entry>
+    <Entry key="MessageBox_SessionStartErrorTitle">
+        Erreur de démarrage de session
+    </Entry>
+    <Entry key="MessageBox_ShutdownError">
+        Une erreur inattendue s'est produite lors de la procédure d'arrêt! Veuillez consulter les fichiers journaux pour plus d'informations.
+    </Entry>
+    <Entry key="MessageBox_ShutdownErrorTitle">
+        Erreur de fermeture
+    </Entry>
+    <Entry key="MessageBox_StartupError">
+        Une erreur inattendue s'est produite lors de la procédure de démarrage! Veuillez consulter les fichiers journaux pour plus d'informations.
+    </Entry>
+    <Entry key="MessageBox_StartupErrorTitle">
+        Erreur de démarrage
     </Entry>
     <Entry key="MessageBox_UnexpectedConfigurationError">
         Une erreur inattendue s'est produite en essayant de charger la ressource de configuration "%%URI%%"! Veuillez consulter les fichiers journaux pour plus d'informations.

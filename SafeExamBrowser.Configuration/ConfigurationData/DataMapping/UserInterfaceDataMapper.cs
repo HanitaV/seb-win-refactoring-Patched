@@ -1,5 +1,5 @@
 ﻿/*
- * Copyright (c) 2026 ETH Zürich, IT Services
+ * Copyright (c) 2025 ETH Zürich, IT Services
  * 
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -46,9 +46,6 @@ namespace SafeExamBrowser.Configuration.ConfigurationData.DataMapping
 					break;
 				case Keys.UserInterface.Taskbar.ShowApplicationLog:
 					MapShowApplicationLog(settings, value);
-					break;
-				case Keys.UserInterface.Taskbar.ShowVerificator:
-					MapShowVerificator(settings, value);
 					break;
 				case Keys.UserInterface.UserInterfaceMode:
 					MapUserInterfaceMode(settings, value);
@@ -137,14 +134,6 @@ namespace SafeExamBrowser.Configuration.ConfigurationData.DataMapping
 			if (value is bool show)
 			{
 				settings.UserInterface.Taskbar.ShowApplicationLog = show;
-			}
-		}
-
-		private void MapShowVerificator(AppSettings settings, object value)
-		{
-			if (value is bool show)
-			{
-				settings.UserInterface.Taskbar.ShowVerificator = show;
 			}
 		}
 

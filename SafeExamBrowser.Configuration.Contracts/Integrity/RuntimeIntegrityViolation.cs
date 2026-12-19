@@ -8,7 +8,7 @@
 
 using System;
 
-namespace SafeExamBrowser.Integrity.Contracts
+namespace SafeExamBrowser.Configuration.Contracts.Integrity
 {
 	/// <summary>
 	/// Defines all possible runtime integrity violations.

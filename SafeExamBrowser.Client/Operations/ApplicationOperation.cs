@@ -1,5 +1,5 @@
 ﻿/*
- * Copyright (c) 2026 ETH Zürich, IT Services
+ * Copyright (c) 2025 ETH Zürich, IT Services
  * 
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -23,7 +23,7 @@ using SafeExamBrowser.UserInterface.Contracts.Windows;
 
 namespace SafeExamBrowser.Client.Operations
 {
-	internal class ApplicationsOperation : ClientOperation
+	internal class ApplicationOperation : ClientOperation
 	{
 		private readonly IApplicationFactory factory;
 		private readonly IFileSystemDialog fileSystemDialog;
@@ -35,7 +35,7 @@ namespace SafeExamBrowser.Client.Operations
 
 		public override event StatusChangedEventHandler StatusChanged;
 
-		public ApplicationsOperation(
+		public ApplicationOperation(
 			ClientContext context,
 			IApplicationFactory factory,
 			IFileSystemDialog fileSystemDialog,

@@ -1,5 +1,5 @@
 ﻿/*
- * Copyright (c) 2026 ETH Zürich, IT Services
+ * Copyright (c) 2025 ETH Zürich, IT Services
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -13,10 +13,10 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using SafeExamBrowser.Configuration.Contracts;
-using SafeExamBrowser.Integrity.Contracts;
+using SafeExamBrowser.Configuration.Contracts.Integrity;
 using SafeExamBrowser.Logging.Contracts;
 
-namespace SafeExamBrowser.Integrity
+namespace SafeExamBrowser.Configuration.Integrity
 {
 	public class IntegrityModule : IIntegrityModule
 	{
@@ -39,6 +39,7 @@ namespace SafeExamBrowser.Integrity
 			0x01, 0x04, 0x02, 0x03, 0x14, 0x15, 0x07, 0x08,
 			0x11, 0x12, 0x16, 0x05, 0x09, 0x10, 0x12, 0x02
 		};
+		private static readonly string SESSION_DATA_SEPARATOR = "<@|--separator--|@>";
 
 		private readonly AppConfig appConfig;
 		private readonly ILogger logger;
@@ -49,9 +50,9 @@ namespace SafeExamBrowser.Integrity
 			this.logger = logger;
 		}
 
-		public void CacheSession(string configurationKey)
+		public void CacheSession(string configurationKey, string startUrl)
 		{
-			if (TryReadSessionCache(out var sessions) && TryWriteSessionCache(sessions.Append(configurationKey)))
+			if (TryReadSessionCache(out var sessions) && TryWriteSessionCache(sessions.Append((configurationKey, startUrl))))
 			{
 				logger.Debug("Successfully cached session.");
 			}
@@ -61,9 +62,9 @@ namespace SafeExamBrowser.Integrity
 			}
 		}
 
-		public void ClearSession(string configurationKey)
+		public void ClearSession(string configurationKey, string startUrl)
 		{
-			if (TryReadSessionCache(out var sessions) && TryWriteSessionCache(sessions.Where(s => s != configurationKey)))
+			if (TryReadSessionCache(out var sessions) && TryWriteSessionCache(sessions.Where(s => s.configurationKey != configurationKey && s.startUrl != startUrl)))
 			{
 				logger.Debug("Successfully cleared session.");
 			}
@@ -87,7 +88,6 @@ namespace SafeExamBrowser.Integrity
 			}
 			catch (Exception e)
 			{
-				isRemoteSession = true;
 				logger.Error("Unexpected error while attempting to query remote session status!", e);
 			}
 
@@ -117,9 +117,6 @@ namespace SafeExamBrowser.Integrity
 			}
 			catch (Exception e)
 			{
-				isVirtualMachine = true;
-				manufacturer = $"Unexpected Error: {e.Message}";
-				probability = 100;
 				logger.Error("Unexpected error while attempting to query virtual machine information!", e);
 			}
 
@@ -166,34 +163,6 @@ namespace SafeExamBrowser.Integrity
 			return browserExamKey != default;
 		}
 
-		public bool TryGenerateVerificatorCode(string payload, out string code)
-		{
-			var success = false;
-
-			code = default;
-
-			try
-			{
-				success = Native.TryGenerateVerificatorCode(payload, out var bstr);
-
-				if (bstr != IntPtr.Zero)
-				{
-					code = Marshal.PtrToStringBSTR(bstr);
-					Marshal.FreeBSTR(bstr);
-				}
-			}
-			catch (DllNotFoundException)
-			{
-				logger.Warn("Integrity module is not available!");
-			}
-			catch (Exception e)
-			{
-				logger.Error("Unexpected error while attempting to generate verificator code!", e);
-			}
-
-			return success;
-		}
-
 		public bool TryVerifyApplicationIntegrity(out bool isValid)
 		{
 			var success = false;
@@ -211,8 +180,6 @@ namespace SafeExamBrowser.Integrity
 			}
 			catch (Exception e)
 			{
-				isValid = false;
-				success = true;
 				logger.Error("Unexpected error while attempting to verify code signature!", e);
 			}
 
@@ -244,23 +211,21 @@ namespace SafeExamBrowser.Integrity
 			}
 			catch (Exception e)
 			{
-				violations = RuntimeIntegrityViolation.Behavior | RuntimeIntegrityViolation.Components;
-				success = true;
 				logger.Error("Unexpected error while attempting to verify runtime integrity!", e);
 			}
 
 			return success;
 		}
 
-		public bool TryVerifySessionIntegrity(string configurationKey, out bool isValid)
+		public bool TryVerifySessionIntegrity(string configurationKey, string startUrl, out bool isValid)
 		{
 			var success = false;
 
-			isValid = default;
+			isValid = false;
 
 			if (TryReadSessionCache(out var sessions))
 			{
-				isValid = sessions.All(s => s != configurationKey);
+				isValid = sessions.All(s => s.configurationKey != configurationKey && s.startUrl != startUrl);
 				success = true;
 				logger.Debug($"Successfully verified session integrity, session is {(isValid ? "valid." : "compromised!")}");
 			}
@@ -301,11 +266,11 @@ namespace SafeExamBrowser.Integrity
 			Marshal.FreeCoTaskMem(data);
 		}
 
-		private bool TryReadSessionCache(out IList<string> sessions)
+		private bool TryReadSessionCache(out IList<(string configurationKey, string startUrl)> sessions)
 		{
 			var success = false;
 
-			sessions = new List<string>();
+			sessions = new List<(string configurationKey, string startUrl)>();
 
 			try
 			{
@@ -316,9 +281,13 @@ namespace SafeExamBrowser.Integrity
 					using (var stream = new CryptoStream(file, aes.CreateDecryptor(SESSION_DATA_KEY, SESSION_DATA_IV), CryptoStreamMode.Read))
 					using (var reader = new StreamReader(stream))
 					{
-						for (var session = reader.ReadLine(); session != default; session = reader.ReadLine())
+						for (var line = reader.ReadLine(); line != default; line = reader.ReadLine())
 						{
-							sessions.Add(session);
+							var session = line.Split(new string[] { SESSION_DATA_SEPARATOR }, StringSplitOptions.None);
+							var configurationKey = session[0];
+							var startUrl = session[1];
+
+							sessions.Add((configurationKey, startUrl));
 						}
 					}
 				}
@@ -333,7 +302,7 @@ namespace SafeExamBrowser.Integrity
 			return success;
 		}
 
-		private bool TryWriteSessionCache(IEnumerable<string> sessions)
+		private bool TryWriteSessionCache(IEnumerable<(string configurationKey, string startUrl)> sessions)
 		{
 			var success = false;
 
@@ -350,9 +319,9 @@ namespace SafeExamBrowser.Integrity
 						using (var stream = new CryptoStream(file, aes.CreateEncryptor(), CryptoStreamMode.Write))
 						using (var writer = new StreamWriter(stream))
 						{
-							foreach (var session in sessions)
+							foreach (var (configurationKey, startUrl) in sessions)
 							{
-								writer.WriteLine(session);
+								writer.WriteLine($"{configurationKey}{SESSION_DATA_SEPARATOR}{startUrl}");
 							}
 						}
 					}
@@ -387,9 +356,6 @@ namespace SafeExamBrowser.Integrity
 
 			[DllImport(DLL_NAME, CallingConvention = CallingConvention.Cdecl)]
 			internal static extern bool IsVirtualMachine(out IntPtr manufacturer, out int probability);
-
-			[DllImport(DLL_NAME, CallingConvention = CallingConvention.Cdecl)]
-			internal static extern bool TryGenerateVerificatorCode(string payload, out IntPtr code);
 
 			[DllImport(DLL_NAME, CallingConvention = CallingConvention.Cdecl)]
 			internal static extern bool VerifyApplicationIntegrity();

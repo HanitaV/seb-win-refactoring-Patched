@@ -1,5 +1,5 @@
 ﻿/*
- * Copyright (c) 2026 ETH Zürich, IT Services
+ * Copyright (c) 2025 ETH Zürich, IT Services
  * 
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -52,18 +52,6 @@ namespace SafeExamBrowser.I18n.Contracts
 		CredentialsDialog_UsernameOptionalLabel,
 		CredentialsDialog_WirelessNetworkMessage,
 		CredentialsDialog_WirelessNetworkTitle,
-		// TODO: Translate the new text keys to all remaining languages once approved!
-		ErrorDialog_CrashMessage,
-		ErrorDialog_CrashTitle,
-		ErrorDialog_IgnoreCrash,
-		ErrorDialog_Ok,
-		ErrorDialog_SendMail,
-		ErrorDialog_SessionStartMessage,
-		ErrorDialog_SessionStartTitle,
-		ErrorDialog_ShutdownMessage,
-		ErrorDialog_ShutdownTitle,
-		ErrorDialog_StartupMessage,
-		ErrorDialog_StartupTitle,
 		ExamSelectionDialog_Cancel,
 		ExamSelectionDialog_Message,
 		ExamSelectionDialog_Select,
@@ -82,7 +70,6 @@ namespace SafeExamBrowser.I18n.Contracts
 		FileSystemDialog_Title,
 		FolderDialog_ApplicationLocation,
 		LockScreen_ApplicationIntegrityMessage,
-		LockScreen_ApplicationSuspensionMessage,
 		LockScreen_ApplicationsAllowOption,
 		LockScreen_ApplicationsMessage,
 		LockScreen_ApplicationsTerminateOption,
@@ -175,14 +162,16 @@ namespace SafeExamBrowser.I18n.Contracts
 		MessageBox_ServiceUnavailableErrorTitle,
 		MessageBox_ServiceUnavailableWarning,
 		MessageBox_ServiceUnavailableWarningTitle,
+		MessageBox_SessionStartError,
+		MessageBox_SessionStartErrorTitle,
+		MessageBox_ShutdownError,
+		MessageBox_ShutdownErrorTitle,
+		MessageBox_StartupError,
+		MessageBox_StartupErrorTitle,
 		MessageBox_UnexpectedConfigurationError,
 		MessageBox_UnexpectedConfigurationErrorTitle,
 		MessageBox_UploadNotAllowed,
 		MessageBox_UploadNotAllowedTitle,
-		MessageBox_VerificatorActivationLimit,
-		MessageBox_VerificatorActivationLimitTitle,
-		MessageBox_VerificatorMissingInternet,
-		MessageBox_VerificatorMissingInternetTitle,
 		MessageBox_VersionRestrictionError,
 		MessageBox_VersionRestrictionErrorTitle,
 		MessageBox_VersionRestrictionMinimum,
@@ -201,12 +190,9 @@ namespace SafeExamBrowser.I18n.Contracts
 		Notification_ProctoringInactiveTooltip,
 		Notification_ProctoringLowerHand,
 		Notification_ProctoringRaiseHand,
-		Notification_VerificatorTooltip,
 		OperationStatus_CloseRuntimeConnection,
 		OperationStatus_FinalizeApplications,
 		OperationStatus_FinalizeClipboard,
-		// TODO: Translate the new text keys to all remaining languages once approved!
-		OperationStatus_FinalizeCrashLog,
 		OperationStatus_FinalizeServer,
 		OperationStatus_FinalizeServiceSession,
 		OperationStatus_FinalizeSystemEvents,
@@ -214,8 +200,6 @@ namespace SafeExamBrowser.I18n.Contracts
 		OperationStatus_InitializeBrowser,
 		OperationStatus_InitializeClipboard,
 		OperationStatus_InitializeConfiguration,
-		// TODO: Translate the new text keys to all remaining languages once approved!
-		OperationStatus_InitializeCrashLog,
 		OperationStatus_InitializeKioskMode,
 		OperationStatus_InitializePermissions,
 		OperationStatus_InitializeProctoring,

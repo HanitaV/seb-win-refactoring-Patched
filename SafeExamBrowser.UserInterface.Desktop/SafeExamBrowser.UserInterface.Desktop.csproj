@@ -156,9 +156,6 @@
     <Compile Include="Controls\Taskview\WindowControl.xaml.cs">
       <DependentUpon>WindowControl.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Windows\ErrorDialog.xaml.cs">
-      <DependentUpon>ErrorDialog.xaml</DependentUpon>
-    </Compile>
     <Compile Include="Windows\ExamSelectionDialog.xaml.cs">
       <DependentUpon>ExamSelectionDialog.xaml</DependentUpon>
     </Compile>
@@ -202,21 +199,6 @@
     <Compile Include="ViewModels\LogViewModel.cs" />
     <Compile Include="ViewModels\ProgressIndicatorViewModel.cs" />
     <Compile Include="ViewModels\RuntimeWindowViewModel.cs" />
-    <Compile Include="Windows\VerificatorOverlay.xaml.cs">
-      <DependentUpon>VerificatorOverlay.xaml</DependentUpon>
-    </Compile>
-    <Resource Include="Images\VerificatorNotification.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Resource>
-    <Page Include="Windows\ErrorDialog.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="Windows\VerificatorOverlay.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Resource Include="Images\Proctoring_Inactive.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

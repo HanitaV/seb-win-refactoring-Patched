@@ -1,5 +1,5 @@
 ﻿/*
- * Copyright (c) 2026 ETH Zürich, IT Services
+ * Copyright (c) 2025 ETH Zürich, IT Services
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -8,7 +8,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.IO;
 using SafeExamBrowser.Lockdown;
 using SafeExamBrowser.Lockdown.Contracts;
@@ -49,7 +48,7 @@ namespace SafeExamBrowser.ResetUtility
 			logger?.Log($"# Application terminated at {DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff")}");
 		}
 
-		private IList<MainMenuOption> BuildMainMenu()
+		private IList<MainMenuOption> BuildMainMenu(ProcedureContext context)
 		{
 			return new List<MainMenuOption>
 			{
@@ -72,7 +71,7 @@ namespace SafeExamBrowser.ResetUtility
 			context.ConfigurationFactory = new FeatureConfigurationFactory(new ModuleLogger(logger, nameof(FeatureConfigurationFactory)));
 			context.CreateBackup = CreateBackup;
 			context.Logger = logger;
-			context.MainMenu = BuildMainMenu();
+			context.MainMenu = BuildMainMenu(context);
 			context.Update = new SystemConfigurationUpdate(new ModuleLogger(logger, nameof(SystemConfigurationUpdate)));
 			context.UserInfo = new UserInfo(new ModuleLogger(logger, nameof(UserInfo)));
 		}
@@ -81,7 +80,7 @@ namespace SafeExamBrowser.ResetUtility
 		{
 			var appDataFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), nameof(SafeExamBrowser));
 			var logFolder = Path.Combine(appDataFolder, "Logs");
-			var logFilePrefix = DateTime.Now.ToString("yyyy-MM-dd\\_HH\\hmm\\mss\\s", CultureInfo.InvariantCulture);
+			var logFilePrefix = DateTime.Now.ToString("yyyy-MM-dd\\_HH\\hmm\\mss\\s");
 			var logFilePath = Path.Combine(logFolder, $"{logFilePrefix}_{nameof(ResetUtility)}.log");
 			var logFileWriter = new LogFileWriter(new DefaultLogFormatter(), logFilePath);
 

@@ -1,12 +1,12 @@
 ﻿/*
- * Copyright (c) 2026 ETH Zürich, IT Services
+ * Copyright (c) 2025 ETH Zürich, IT Services
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-namespace SafeExamBrowser.Integrity.Contracts
+namespace SafeExamBrowser.Configuration.Contracts.Integrity
 {
 	/// <summary>
 	/// Provides functionality related to application integrity.
@@ -16,12 +16,12 @@ namespace SafeExamBrowser.Integrity.Contracts
 		/// <summary>
 		/// Caches the specified session for later integrity verification.
 		/// </summary>
-		void CacheSession(string configurationKey);
+		void CacheSession(string configurationKey, string startUrl);
 
 		/// <summary>
 		/// Removes the specified session from the integrity verification cache.
 		/// </summary>
-		void ClearSession(string configurationKey);
+		void ClearSession(string configurationKey, string startUrl);
 
 		/// <summary>
 		/// Indicates whether the current user session is a remote session.
@@ -44,11 +44,6 @@ namespace SafeExamBrowser.Integrity.Contracts
 		bool TryCalculateBrowserExamKey(string configurationKey, string salt, out string browserExamKey);
 
 		/// <summary>
-		/// Attempts to generate a verificator code.
-		/// </summary>
-		bool TryGenerateVerificatorCode(string payload, out string code);
-
-		/// <summary>
 		/// Attempts to verify the application integrity.
 		/// </summary>
 		bool TryVerifyApplicationIntegrity(out bool isValid);
@@ -61,6 +56,6 @@ namespace SafeExamBrowser.Integrity.Contracts
 		/// <summary>
 		/// Attempts to verify the integrity for the specified session.
 		/// </summary>
-		bool TryVerifySessionIntegrity(string configurationKey, out bool isValid);
+		bool TryVerifySessionIntegrity(string configurationKey, string startUrl, out bool isValid);
 	}
 }

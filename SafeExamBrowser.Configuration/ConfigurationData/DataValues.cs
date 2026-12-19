@@ -1,5 +1,5 @@
 ﻿/*
- * Copyright (c) 2026 ETH Zürich, IT Services
+ * Copyright (c) 2025 ETH Zürich, IT Services
  * 
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -8,7 +8,6 @@
 
 using System;
 using System.Diagnostics;
-using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -49,7 +48,7 @@ namespace SafeExamBrowser.Configuration.ConfigurationData
 			var temporaryFolder = Path.Combine(appDataLocalFolder, "Temp");
 			var startTime = DateTime.Now;
 			var logFolder = Path.Combine(appDataLocalFolder, "Logs");
-			var logFilePrefix = startTime.ToString("yyyy-MM-dd\\_HH\\hmm\\mss\\s", CultureInfo.InvariantCulture);
+			var logFilePrefix = startTime.ToString("yyyy-MM-dd\\_HH\\hmm\\mss\\s");
 
 			appConfig = new AppConfig();
 			appConfig.AppDataFilePath = Path.Combine(appDataRoamingFolder, DEFAULT_CONFIGURATION_NAME);
@@ -101,11 +100,8 @@ namespace SafeExamBrowser.Configuration.ConfigurationData
 		{
 			var settings = new AppSettings();
 
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "aa.exe", OriginalName = "aa.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "AA_v3.exe", OriginalName = "AA_v3.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "AeroAdmin.exe", OriginalName = "AeroAdmin.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "AnyDesk.exe", OriginalName = "AnyDesk.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "barrier.exe", OriginalName = "barrier.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "beamyourscreen-host.exe", OriginalName = "beamyourscreen-host.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "CamPlay.exe", OriginalName = "CamPlay.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "Camtasia.exe", OriginalName = "Camtasia.exe" });
@@ -116,67 +112,38 @@ namespace SafeExamBrowser.Configuration.ConfigurationData
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "chromoting.exe", OriginalName = "chromoting.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "CiscoCollabHost.exe", OriginalName = "CiscoCollabHost.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "CiscoWebExStart.exe", OriginalName = "CiscoWebExStart.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "connectwisecontrol.client.exe", OriginalName = "connectwisecontrol.client.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "Discord.exe", OriginalName = "Discord.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "DiscordPTB.exe", OriginalName = "DiscordPTB.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "DiscordCanary.exe", OriginalName = "DiscordCanary.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "dwagent.exe", OriginalName = "dwagent.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "Element.exe", OriginalName = "Element.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "g2ax_user.exe", OriginalName = "g2ax_user.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "g2mcomm.exe", OriginalName = "g2mcomm.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "g2mlauncher.exe", OriginalName = "g2mlauncher.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "g2mstart.exe", OriginalName = "g2mstart.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "GotoMeetingWinStore.exe", OriginalName = "GotoMeetingWinStore.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "Guilded.exe", OriginalName = "Guilded.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "islalwayson.exe", OriginalName = "islalwayson.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "isllight.exe", OriginalName = "isllight.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "join.me.exe", OriginalName = "join.me.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "join.me.sentinel.exe", OriginalName = "join.me.sentinel.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "logmein.exe", OriginalName = "logmein.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "loom.exe", OriginalName = "loom.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "Microsoft.Media.player.exe", OriginalName = "Microsoft.Media.player.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "Mikogo-host.exe", OriginalName = "Mikogo-host.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "moonlight.exe", OriginalName = "moonlight.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "MouseWithoutBorders.exe", OriginalName = "MouseWithoutBorders.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "MouseWithoutBordersHelper.exe", OriginalName = "MouseWithoutBordersHelper.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "MS-teams.exe", OriginalName = "MS-Teams.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "mstsc.exe", OriginalName = "mstsc.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "ninjarmmagent.exe", OriginalName = "ninjarmmagent.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "nxclient.exe", OriginalName = "nxclient.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "nxplayer.exe", OriginalName = "nxplayer.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "obs32.exe", OriginalName = "obs32.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "obs64.exe", OriginalName = "obs64.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "parsecd.exe", OriginalName = "parsecd.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "PCMonitorSrv.exe", OriginalName = "PCMonitorSrv.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "pcmontask.exe", OriginalName = "pcmontask.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "ptoneclk.exe", OriginalName = "ptoneclk.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "quickassist.exe", OriginalName = "quickassist.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "radmin.exe", OriginalName = "radmin.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "remote_assistance_host.exe", OriginalName = "remote_assistance_host.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "remote_assistance_host.exe", OriginalName = "remoting_native_messaging_host.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "RemotePCDesktop.exe", OriginalName = "RemotePCDesktop.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "remoting_host.exe", OriginalName = "remoting_host.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "RPCService.exe", OriginalName = "RPCService.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "RPCSuite.exe", OriginalName = "RPCSuite.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "rfusclient.exe", OriginalName = "rfusclient.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "rserver3.exe", OriginalName = "rserver3.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "rustdesk.exe", OriginalName = "rustdesk.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "rutserv.exe", OriginalName = "rutserv.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "screenconnect.client.exe", OriginalName = "screenconnect.client.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "screenconnect.service.exe", OriginalName = "screenconnect.service.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "sethc.exe", OriginalName = "sethc.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "Skype.exe", OriginalName = "Skype.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "SkypeApp.exe", OriginalName = "SkypeApp.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "SkypeHost.exe", OriginalName = "SkypeHost.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "slack.exe", OriginalName = "slack.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "splashtopstreamer.exe", OriginalName = "splashtopstreamer.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "spotify.exe", OriginalName = "spotify.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "SRServer.exe", OriginalName = "SRServer.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "strwinclt.exe", OriginalName = "strwinclt.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "supremo.exe", OriginalName = "supremo.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "supremohelper.exe", OriginalName = "supremohelper.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "supremoservice.exe", OriginalName = "supremoservice.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "synergyc.exe", OriginalName = "synergyc.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "Teams.exe", OriginalName = "Teams.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "TeamViewer.exe", OriginalName = "TeamViewer.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "TeamViewer_Desktop.exe", OriginalName = "TeamViewer_Desktop.exe" });
@@ -185,8 +152,6 @@ namespace SafeExamBrowser.Configuration.ConfigurationData
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "ToDesk.exe", OriginalName = "ToDesk.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "tv_w32.exe", OriginalName = "tv_w32.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "tv_x64.exe", OriginalName = "tv_x64.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "tvnserver.exe", OriginalName = "tvnserver.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "tvnviewer.exe", OriginalName = "tvnviewer.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "UltraViewer_Desktop.exe", OriginalName = "UltraViewer_Desktop.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "UltraViewer_Service.exe", OriginalName = "UltraViewer_Service.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "VLC.exe", OriginalName = "VLC.exe" });
@@ -194,7 +159,6 @@ namespace SafeExamBrowser.Configuration.ConfigurationData
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "vncviewer.exe", OriginalName = "vncviewer.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "vncserverui.exe", OriginalName = "vncserverui.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "webexmta.exe", OriginalName = "webexmta.exe" });
-			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "winvnc.exe", OriginalName = "winvnc.exe" });
 			settings.Applications.Blacklist.Add(new BlacklistApplication { ExecutableName = "Zoom.exe", OriginalName = "Zoom.exe" });
 
 			settings.Browser.AdditionalWindow.AllowAddressBar = false;
@@ -355,7 +319,6 @@ namespace SafeExamBrowser.Configuration.ConfigurationData
 			settings.UserInterface.Taskbar.ShowClock = true;
 			settings.UserInterface.Taskbar.ShowKeyboardLayout = true;
 			settings.UserInterface.Taskbar.ShowNetwork = false;
-			settings.UserInterface.Taskbar.ShowVerificator = true;
 
 			return settings;
 		}

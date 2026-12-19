@@ -1,5 +1,5 @@
 ﻿/*
- * Copyright (c) 2026 ETH Zürich, IT Services
+ * Copyright (c) 2025 ETH Zürich, IT Services
  * 
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -55,16 +55,6 @@ namespace SafeExamBrowser.Runtime.UnitTests
 			context.Next = nextSession;
 
 			sut = new RuntimeController(logger.Object, bootstrapSequence.Object, responsibilities.Object, context, runtimeWindow.Object, splashScreen.Object);
-		}
-
-		[TestMethod]
-		public void Shutdown_MustDelegateErrorOnFailure()
-		{
-			bootstrapSequence.Setup(b => b.TryRevert()).Returns(OperationResult.Failed);
-
-			sut.Terminate();
-
-			responsibilities.Verify(r => r.Delegate(RuntimeTask.ShowShutdownError), Times.Once);
 		}
 
 		[TestMethod]

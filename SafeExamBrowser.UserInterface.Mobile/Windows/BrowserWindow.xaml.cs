@@ -1,5 +1,5 @@
 ﻿/*
- * Copyright (c) 2026 ETH Zürich, IT Services
+ * Copyright (c) 2025 ETH Zürich, IT Services
  * 
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -52,8 +52,8 @@ namespace SafeExamBrowser.UserInterface.Mobile.Windows
 			get { return isMainWindow ? settings.MainWindow : settings.AdditionalWindow; }
 		}
 
-		public bool CanNavigateBackwards { set => Dispatcher.InvokeAsync(() => BackwardButton.IsEnabled = value); }
-		public bool CanNavigateForwards { set => Dispatcher.InvokeAsync(() => ForwardButton.IsEnabled = value); }
+		public bool CanNavigateBackwards { set => Dispatcher.Invoke(() => BackwardButton.IsEnabled = value); }
+		public bool CanNavigateForwards { set => Dispatcher.Invoke(() => ForwardButton.IsEnabled = value); }
 		public IntPtr Handle { get; private set; }
 
 		public event AddressChangedEventHandler AddressChanged;
@@ -181,7 +181,7 @@ namespace SafeExamBrowser.UserInterface.Mobile.Windows
 
 		public void UpdateAddress(string url)
 		{
-			Dispatcher.InvokeAsync(() => UrlTextBox.Text = url);
+			Dispatcher.Invoke(() => UrlTextBox.Text = url);
 		}
 
 		public void UpdateIcon(IconResource icon)
@@ -215,17 +215,17 @@ namespace SafeExamBrowser.UserInterface.Mobile.Windows
 
 		public void UpdateLoadingState(bool isLoading)
 		{
-			Dispatcher.InvokeAsync(() => ProgressBar.Visibility = isLoading ? Visibility.Visible : Visibility.Hidden);
+			Dispatcher.Invoke(() => ProgressBar.Visibility = isLoading ? Visibility.Visible : Visibility.Hidden);
 		}
 
 		public void UpdateProgress(double value)
 		{
-			Dispatcher.InvokeAsync(() => ProgressBar.Value = value * 100);
+			Dispatcher.Invoke(() => ProgressBar.Value = value * 100);
 		}
 
 		public void UpdateTitle(string title)
 		{
-			Dispatcher.InvokeAsync(() => Title = title);
+			Dispatcher.Invoke(() => Title = title);
 		}
 
 		public void UpdateZoomLevel(double value)

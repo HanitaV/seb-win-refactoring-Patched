@@ -1,5 +1,5 @@
 ﻿/*
- * Copyright (c) 2026 ETH Zürich, IT Services
+ * Copyright (c) 2025 ETH Zürich, IT Services
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -8,15 +8,15 @@
 
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
+using SafeExamBrowser.Configuration.Contracts.Integrity;
 using SafeExamBrowser.Core.Contracts.OperationModel;
-using SafeExamBrowser.Integrity.Contracts;
 using SafeExamBrowser.Logging.Contracts;
 using SafeExamBrowser.Runtime.Operations.Bootstrap;
 
 namespace SafeExamBrowser.Runtime.UnitTests.Operations.Bootstrap
 {
 	[TestClass]
-	public class IntegrityOperationTests
+	public class ApplicationIntegrityOperationTests
 	{
 		private Mock<IIntegrityModule> integrityModule;
 		private Mock<ILogger> logger;
@@ -32,7 +32,7 @@ namespace SafeExamBrowser.Runtime.UnitTests.Operations.Bootstrap
 		}
 
 		[TestMethod]
-		public void Perform_MustVerifyApplicationIntegrity()
+		public void Perform_MustVerifyCodeSignature()
 		{
 			var isValid = true;
 			var violations = RuntimeIntegrityViolation.None;
@@ -52,7 +52,7 @@ namespace SafeExamBrowser.Runtime.UnitTests.Operations.Bootstrap
 		public void Perform_MustLogCompromise()
 		{
 			var isValid = false;
-			var violations = RuntimeIntegrityViolation.None;
+			var violations = RuntimeIntegrityViolation.Behavior;
 
 			integrityModule.Setup(m => m.TryVerifyApplicationIntegrity(out isValid)).Returns(true);
 			integrityModule.Setup(m => m.TryVerifyRuntimeIntegrity(out violations)).Returns(true);
@@ -60,8 +60,7 @@ namespace SafeExamBrowser.Runtime.UnitTests.Operations.Bootstrap
 			var result = sut.Perform();
 
 			integrityModule.Verify(m => m.TryVerifyApplicationIntegrity(out isValid), Times.Once);
-			logger.Verify(l => l.Error(It.IsAny<string>()), Times.Never);
-			logger.Verify(l => l.Warn(It.IsAny<string>()), Times.Once);
+			logger.Verify(l => l.Warn(It.IsAny<string>()), Times.Exactly(2));
 
 			Assert.AreEqual(OperationResult.Success, result);
 		}
@@ -84,34 +83,34 @@ namespace SafeExamBrowser.Runtime.UnitTests.Operations.Bootstrap
 		}
 
 		[TestMethod]
-		public void Perform_MustContinueOnApplicationIntegrityCompromise()
+		public void Perform_MustContinueOnCodeSignatureCompromise()
 		{
-			var isValid = false;
+			var codeSignature = false;
 			var violations = RuntimeIntegrityViolation.None;
 
-			integrityModule.Setup(m => m.TryVerifyApplicationIntegrity(out isValid)).Returns(true);
+			integrityModule.Setup(m => m.TryVerifyApplicationIntegrity(out codeSignature)).Returns(true);
 			integrityModule.Setup(m => m.TryVerifyRuntimeIntegrity(out violations)).Returns(true);
 
 			var result = sut.Perform();
 
-			integrityModule.Verify(m => m.TryVerifyApplicationIntegrity(out isValid), Times.Once);
+			integrityModule.Verify(m => m.TryVerifyApplicationIntegrity(out codeSignature), Times.Once);
 			logger.Verify(l => l.Warn(It.IsAny<string>()), Times.Once);
 
 			Assert.AreEqual(OperationResult.Success, result);
 		}
 
 		[TestMethod]
-		public void Perform_MustContinueOnRuntimeIntegrityCompromise()
+		public void Perform_MustNotTerminateOnRuntimeIntegrityCompromise()
 		{
-			var isValid = true;
-			var violations = RuntimeIntegrityViolation.Behavior | RuntimeIntegrityViolation.Components;
+			var codeSignature = true;
+			var violations = RuntimeIntegrityViolation.Components;
 
-			integrityModule.Setup(m => m.TryVerifyApplicationIntegrity(out isValid)).Returns(true);
+			integrityModule.Setup(m => m.TryVerifyApplicationIntegrity(out codeSignature)).Returns(true);
 			integrityModule.Setup(m => m.TryVerifyRuntimeIntegrity(out violations)).Returns(true);
 
 			var result = sut.Perform();
 
-			integrityModule.Verify(m => m.TryVerifyApplicationIntegrity(out isValid), Times.Once);
+			integrityModule.Verify(m => m.TryVerifyApplicationIntegrity(out codeSignature), Times.Once);
 			logger.Verify(l => l.Warn(It.IsAny<string>()), Times.Once);
 
 			Assert.AreEqual(OperationResult.Success, result);

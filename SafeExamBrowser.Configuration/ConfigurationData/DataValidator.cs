@@ -1,5 +1,5 @@
 ﻿/*
- * Copyright (c) 2026 ETH Zürich, IT Services
+ * Copyright (c) 2025 ETH Zürich, IT Services
  * 
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -16,7 +16,7 @@ namespace SafeExamBrowser.Configuration.ConfigurationData
 	{
 		private readonly ILogger logger;
 
-		internal DataValidator(ILogger logger)
+		public DataValidator(ILogger logger)
 		{
 			this.logger = logger;
 		}
@@ -95,19 +95,17 @@ namespace SafeExamBrowser.Configuration.ConfigurationData
 
 		private bool ValidateString(string key, string value = default)
 		{
-			var regex = new Regex(@"""\s*([,}\]])");
+			var regex = new Regex(@"""\s*,");
 			var validateKey = value == default;
-			var match = regex.Match(validateKey ? key : value);
-			var valid = !match.Success;
-			var sequence = $"\"{match.Groups[1].Value}";
+			var valid = validateKey ? !regex.IsMatch(key) : !regex.IsMatch(value);
 
 			if (!valid && validateKey)
 			{
-				logger.Warn($"The configuration key '{key}' contains the invalid character sequence '{sequence}'!");
+				logger.Warn($"The configuration key '{key}' contains the invalid character sequence '\",'!");
 			}
 			else if (!valid)
 			{
-				logger.Warn($"The configuration value with key '{key}' contains the invalid character sequence '{sequence}' ('{value}')!");
+				logger.Warn($"The configuration value with key '{key}' contains the invalid character sequence '\",' ('{value}')!");
 			}
 
 			return valid;

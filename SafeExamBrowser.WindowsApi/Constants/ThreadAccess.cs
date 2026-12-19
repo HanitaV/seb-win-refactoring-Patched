@@ -1,5 +1,5 @@
 ﻿/*
- * Copyright (c) 2026 ETH Zürich, IT Services
+ * Copyright (c) 2025 ETH Zürich, IT Services
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -24,7 +24,6 @@ namespace SafeExamBrowser.WindowsApi.Constants
 		QUERY_INFORMATION = 0x40,
 		SET_THREAD_TOKEN = 0x80,
 		IMPERSONATE = 0x100,
-		DIRECT_IMPERSONATION = 0x200,
-		QUERY_LIMITED_INFORMATION = 0x800
+		DIRECT_IMPERSONATION = 0x200
 	}
 }

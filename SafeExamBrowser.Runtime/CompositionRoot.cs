@@ -1,5 +1,5 @@
 ﻿/*
- * Copyright (c) 2026 ETH Zürich, IT Services
+ * Copyright (c) 2025 ETH Zürich, IT Services
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -15,23 +15,21 @@ using SafeExamBrowser.Communication.Hosts;
 using SafeExamBrowser.Communication.Proxies;
 using SafeExamBrowser.Configuration;
 using SafeExamBrowser.Configuration.Contracts;
+using SafeExamBrowser.Configuration.Contracts.Integrity;
 using SafeExamBrowser.Configuration.Cryptography;
 using SafeExamBrowser.Configuration.DataCompression;
 using SafeExamBrowser.Configuration.DataFormats;
 using SafeExamBrowser.Configuration.DataResources;
+using SafeExamBrowser.Configuration.Integrity;
 using SafeExamBrowser.Core.Contracts.OperationModel;
 using SafeExamBrowser.Core.Operations;
 using SafeExamBrowser.Core.ResponsibilityModel;
 using SafeExamBrowser.I18n;
 using SafeExamBrowser.I18n.Contracts;
-using SafeExamBrowser.Integrity;
-using SafeExamBrowser.Integrity.Contracts;
 using SafeExamBrowser.Logging;
 using SafeExamBrowser.Logging.Contracts;
 using SafeExamBrowser.Monitoring;
-using SafeExamBrowser.Monitoring.Contracts;
 using SafeExamBrowser.Monitoring.Display;
-using SafeExamBrowser.Monitoring.Suspension;
 using SafeExamBrowser.Monitoring.System;
 using SafeExamBrowser.Runtime.Communication;
 using SafeExamBrowser.Runtime.Operations.Bootstrap;
@@ -74,41 +72,33 @@ namespace SafeExamBrowser.Runtime
 			InitializeLogging();
 			InitializeText();
 
+			var uiFactory = new UserInterfaceFactory(text);
+
 			var context = new RuntimeContext();
-			var crashLog = new CrashLog(appConfig, new FileSystem(), ModuleLogger(nameof(CrashLog)));
-			var factory = CreateUserInterfaceFactory();
 			var integrityModule = new IntegrityModule(appConfig, ModuleLogger(nameof(IntegrityModule)));
-			var mailClient = new MailClient(appConfig, ModuleLogger(nameof(MailClient)));
 			var messageBox = new MessageBoxFactory(text);
 			var registry = new Registry(ModuleLogger(nameof(Registry)));
 			var runtimeHost = new RuntimeHost(appConfig.RuntimeAddress, new HostObjectFactory(), ModuleLogger(nameof(RuntimeHost)), FIVE_SECONDS);
-			var runtimeWindow = factory.CreateRuntimeWindow(appConfig);
+			var runtimeWindow = uiFactory.CreateRuntimeWindow(appConfig);
 			var serviceProxy = new ServiceProxy(appConfig.ServiceAddress, new ProxyObjectFactory(), ModuleLogger(nameof(ServiceProxy)), Interlocutor.Runtime);
-			var splashScreen = factory.CreateSplashScreen(appConfig);
-			var suspensionMonitor = new SuspensionMonitor(ModuleLogger(nameof(SuspensionMonitor)), new NativeMethods());
+			var splashScreen = uiFactory.CreateSplashScreen(appConfig);
 
-			systemInfo = CreateSystemInfo(registry);
+			systemInfo = new SystemInfo(registry);
 
-			var bootstrapSequence = BuildBootstrapOperations(crashLog, integrityModule, context, runtimeHost, splashScreen);
-			var sessionSequence = BuildSessionOperations(integrityModule, messageBox, registry, runtimeHost, runtimeWindow, serviceProxy, context, factory);
-			var responsibilities = BuildResponsibilities(integrityModule, mailClient, messageBox, context, runtimeHost, runtimeWindow, serviceProxy, sessionSequence, shutdown, splashScreen, suspensionMonitor, factory);
+			var bootstrapSequence = BuildBootstrapOperations(integrityModule, runtimeHost, splashScreen);
+			var sessionSequence = BuildSessionOperations(integrityModule, messageBox, registry, runtimeHost, runtimeWindow, serviceProxy, context, uiFactory);
+			var responsibilities = BuildResponsibilities(integrityModule, messageBox, runtimeHost, runtimeWindow, serviceProxy, context, sessionSequence, shutdown, splashScreen);
 
 			context.Responsibilities = responsibilities;
 
 			RuntimeController = new RuntimeController(logger, bootstrapSequence, responsibilities, context, runtimeWindow, splashScreen);
 		}
 
-		private BootstrapOperationSequence BuildBootstrapOperations(
-			ICrashLog crashLog,
-			IIntegrityModule integrityModule,
-			RuntimeContext runtimeContext,
-			IRuntimeHost runtimeHost,
-			ISplashScreen splashScreen)
+		private BootstrapOperationSequence BuildBootstrapOperations(IIntegrityModule integrityModule, IRuntimeHost runtimeHost, ISplashScreen splashScreen)
 		{
 			var operations = new Queue<IOperation>();
 
 			operations.Enqueue(new I18nOperation(logger, text));
-			operations.Enqueue(new CrashLogOperation(appConfig, crashLog, logger, runtimeContext));
 			operations.Enqueue(new CommunicationHostOperation(runtimeHost, logger));
 			operations.Enqueue(new IntegrityOperation(integrityModule, logger));
 
@@ -117,24 +107,21 @@ namespace SafeExamBrowser.Runtime
 
 		private ResponsibilityCollection<RuntimeTask> BuildResponsibilities(
 			IIntegrityModule integrityModule,
-			IMailClient mailClient,
 			IMessageBox messageBox,
-			RuntimeContext runtimeContext,
 			IRuntimeHost runtimeHost,
 			IRuntimeWindow runtimeWindow,
 			IServiceProxy serviceProxy,
+			RuntimeContext runtimeContext,
 			SessionOperationSequence sessionSequence,
 			Action shutdown,
-			ISplashScreen splashScreen,
-			ISuspensionMonitor suspensionMonitor,
-			IUserInterfaceFactory factory)
+			ISplashScreen splashScreen)
 		{
 			var responsibilities = new Queue<RuntimeResponsibility>();
 
 			responsibilities.Enqueue(new ClientResponsibility(ModuleLogger(nameof(ClientResponsibility)), messageBox, runtimeContext, runtimeWindow, shutdown));
 			responsibilities.Enqueue(new CommunicationResponsibility(ModuleLogger(nameof(CommunicationResponsibility)), runtimeContext, runtimeHost, shutdown));
-			responsibilities.Enqueue(new ErrorMessageResponsibility(appConfig, ModuleLogger(nameof(ErrorMessageResponsibility)), mailClient, runtimeContext, runtimeWindow, splashScreen, text, factory));
-			responsibilities.Enqueue(new IntegrityResponsibility(integrityModule, FIVE_SECONDS, ModuleLogger(nameof(IntegrityResponsibility)), runtimeContext, shutdown, suspensionMonitor));
+			responsibilities.Enqueue(new ErrorMessageResponsibility(appConfig, ModuleLogger(nameof(ErrorMessageResponsibility)), messageBox, runtimeContext, splashScreen, text));
+			responsibilities.Enqueue(new IntegrityResponsibility(integrityModule, ModuleLogger(nameof(IntegrityResponsibility)), runtimeContext, shutdown));
 			responsibilities.Enqueue(new ServiceResponsibility(ModuleLogger(nameof(ServiceResponsibility)), messageBox, runtimeContext, runtimeWindow, serviceProxy, shutdown));
 			responsibilities.Enqueue(new SessionResponsibility(appConfig, ModuleLogger(nameof(SessionResponsibility)), messageBox, runtimeContext, runtimeWindow, sessionSequence, shutdown, text));
 
@@ -149,7 +136,7 @@ namespace SafeExamBrowser.Runtime
 			IRuntimeWindow runtimeWindow,
 			IServiceProxy serviceProxy,
 			RuntimeContext runtimeContext,
-			IUserInterfaceFactory factory)
+			IUserInterfaceFactory uiFactory)
 		{
 			var args = Environment.GetCommandLineArgs();
 			var fileSystem = new FileSystem();
@@ -172,8 +159,8 @@ namespace SafeExamBrowser.Runtime
 			var virtualMachineDetector = new VirtualMachineDetector(integrityModule, ModuleLogger(nameof(VirtualMachineDetector)), registry, systemInfo);
 
 			operations.Enqueue(new SessionInitializationOperation(dependencies, fileSystem, repository));
-			operations.Enqueue(new ConfigurationOperation(args, dependencies, new FileSystem(), new HashAlgorithm(), repository, factory));
-			operations.Enqueue(new ServerOperation(dependencies, fileSystem, repository, server, factory));
+			operations.Enqueue(new ConfigurationOperation(args, dependencies, new FileSystem(), new HashAlgorithm(), repository, uiFactory));
+			operations.Enqueue(new ServerOperation(dependencies, fileSystem, repository, server, uiFactory));
 			operations.Enqueue(new VersionRestrictionOperation(dependencies));
 			operations.Enqueue(new DisclaimerOperation(dependencies));
 			operations.Enqueue(new RemoteSessionOperation(dependencies, remoteSessionDetector));
@@ -208,42 +195,6 @@ namespace SafeExamBrowser.Runtime
 			logger?.Log($"# Application terminated at {DateTime.Now:yyyy-MM-dd HH:mm:ss.fff}");
 		}
 
-		/// <summary>
-		/// Virtual to allow bypassing the WMI queries of the system information in unit tests.
-		/// </summary>
-		protected virtual ISystemInfo CreateSystemInfo(IRegistry registry)
-		{
-			return new SystemInfo(registry);
-		}
-
-		/// <summary>
-		/// Virtual to allow bypassing the instantiation of the WPF user interface in unit tests.
-		/// </summary>
-		protected virtual IUserInterfaceFactory CreateUserInterfaceFactory()
-		{
-			return new UserInterfaceFactory(text);
-		}
-
-		/// <summary>
-		/// Virtual to allow bypassing the dependency on the entry assembly and the environment in unit tests.
-		/// </summary>
-		protected virtual AppConfig InitializeAppConfig()
-		{
-			return repository.InitializeAppConfig();
-		}
-
-		/// <summary>
-		/// Virtual to allow bypassing the file system access in unit tests.
-		/// </summary>
-		protected virtual void InitializeLogging()
-		{
-			var logFileWriter = new LogFileWriter(new DefaultLogFormatter(), appConfig.RuntimeLogFilePath);
-
-			logFileWriter.Initialize();
-			logger.LogLevel = LogLevel.Debug;
-			logger.Subscribe(logFileWriter);
-		}
-
 		private void InitializeConfiguration()
 		{
 			var certificateStore = new CertificateStore(ModuleLogger(nameof(CertificateStore)));
@@ -256,7 +207,7 @@ namespace SafeExamBrowser.Runtime
 			var xmlSerializer = new XmlSerializer(ModuleLogger(nameof(XmlSerializer)));
 
 			repository = new ConfigurationRepository(certificateStore, repositoryLogger);
-			appConfig = InitializeAppConfig();
+			appConfig = repository.InitializeAppConfig();
 
 			repository.Register(new BinaryParser(
 				compressor,
@@ -277,6 +228,15 @@ namespace SafeExamBrowser.Runtime
 			repository.Register(new FileResourceLoader(ModuleLogger(nameof(FileResourceLoader))));
 			repository.Register(new FileResourceSaver(ModuleLogger(nameof(FileResourceSaver))));
 			repository.Register(new NetworkResourceLoader(appConfig, new ModuleLogger(logger, nameof(NetworkResourceLoader))));
+		}
+
+		private void InitializeLogging()
+		{
+			var logFileWriter = new LogFileWriter(new DefaultLogFormatter(), appConfig.RuntimeLogFilePath);
+
+			logFileWriter.Initialize();
+			logger.LogLevel = LogLevel.Debug;
+			logger.Subscribe(logFileWriter);
 		}
 
 		private void InitializeText()

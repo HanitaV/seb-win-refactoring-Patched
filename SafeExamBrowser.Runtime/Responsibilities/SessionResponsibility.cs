@@ -1,5 +1,5 @@
 ﻿/*
- * Copyright (c) 2026 ETH Zürich, IT Services
+ * Copyright (c) 2025 ETH Zürich, IT Services
  * 
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -131,18 +131,21 @@ namespace SafeExamBrowser.Runtime.Responsibilities
 
 		private void HandleSessionStartFailure()
 		{
+			var message = AppendLogFilePaths(appConfig, text.Get(TextKey.MessageBox_SessionStartError));
+			var title = text.Get(TextKey.MessageBox_SessionStartErrorTitle);
+
 			if (SessionIsRunning)
 			{
 				StopSession();
 
-				Context.Responsibilities.Delegate(RuntimeTask.ShowSessionStartError);
+				messageBox.Show(message, title, icon: MessageBoxIcon.Error, parent: runtimeWindow);
 
 				Logger.Info("Terminating application...");
 				shutdown.Invoke();
 			}
 			else
 			{
-				Context.Responsibilities.Delegate(RuntimeTask.ShowSessionStartError);
+				messageBox.Show(message, title, icon: MessageBoxIcon.Error, parent: runtimeWindow);
 			}
 		}
 

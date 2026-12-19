@@ -1,5 +1,5 @@
 ﻿/*
- * Copyright (c) 2026 ETH Zürich, IT Services
+ * Copyright (c) 2025 ETH Zürich, IT Services
  * 
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -91,18 +91,6 @@ namespace SafeExamBrowser.Runtime.UnitTests.Responsibilities
 				It.IsAny<IWindow>()), Times.Never);
 			responsibilities.Verify(r => r.Delegate(RuntimeTask.StopSession), Times.Never);
 			shutdown.Verify(s => s(), Times.Never);
-		}
-
-		[TestMethod]
-		public void MustCorrectlyDeregisterEvents()
-		{
-			sut.Assume(RuntimeTask.DeregisterSessionEvents);
-
-			serviceProxy.Raise(c => c.ConnectionLost += null);
-
-			messageBox.VerifyNoOtherCalls();
-			responsibilities.VerifyNoOtherCalls();
-			shutdown.VerifyNoOtherCalls();
 		}
 	}
 }
